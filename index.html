@@ -1,1 +1,1054 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Família Helsing - Rádio Online</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;background:radial-gradient(circle at 50% 20%,#302814 0,#08080b 35%,#030305 100%);color:#fff;font-family:Arial,sans-serif}.card{width:min(980px,100%);background:linear-gradient(145deg,#09090c,#18181e,#050507);border:1px solid #b99038;border-radius:25px;overflow:hidden;box-shadow:0 0 50px #000,0 0 25px #8f6a2028}.head{text-align:center;padding:25px 15px 10px}.tag{display:inline-block;border:1px solid #b99038;border-radius:30px;padding:7px 14px;color:#e5c66c;font-size:12px;letter-spacing:2px}.head h1{margin:14px 0 4px;font-size:clamp(30px,6vw,58px);letter-spacing:4px;text-shadow:0 0 20px #c99b3b55}.sub{color:#ccc}.gold{color:#e5bd55}.grid{display:grid;grid-template-columns:330px 1fr;gap:30px;padding:28px}.crest{width:100%;border-radius:18px;border:1px solid #b99038;box-shadow:0 0 30px #000}.panel{display:flex;flex-direction:column;justify-content:center}.live{color:#ff7777;font-weight:bold;letter-spacing:1px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff4141;box-shadow:0 0 14px #ff4141;animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.3;transform:scale(.7)}}.label{margin-top:18px;color:#888;font-size:12px;letter-spacing:2px;text-transform:uppercase}.song{font-size:clamp(22px,3vw,35px);font-weight:bold;margin-top:7px}.artist{color:#d6b55d;margin-top:6px}.eq{margin:25px 0 20px;padding:14px;border:1px solid #ffffff14;border-radius:16px;background:#060609}canvas{width:100%;height:120px;display:block}.controls{display:flex;align-items:center;gap:15px}button{width:58px;height:58px;border-radius:50%;border:1px solid #d1ad54;background:#15130e;color:#fff;font-size:21px;cursor:pointer;box-shadow:0 0 18px #b88c2b22}input{flex:1;accent-color:#d1ad54}.status{margin-top:12px;color:#8d8d95;font-size:12px}.foot{text-align:center;color:#777;font-size:12px;padding:0 20px 25px}@media(max-width:760px){.grid{grid-template-columns:1fr}.crest{max-width:330px;display:block;margin:auto}}</style></head><body><div class="card"><div class="head"><span class="tag">RÁDIO ONLINE • FAMÍLIA HELSING</span><h1>FAMÍLIA HELSING</h1><div class="sub">Fundada em <span class="gold">29/02/2012</span> por <span class="gold">DJ Pérola Helsing</span></div></div><div class="grid"><div><img class="crest" src="brasao.png" alt="Brasão Família Helsing"></div><div class="panel"><div class="live"><span class="dot"></span> AO VIVO</div><div class="label">Tocando agora</div><div id="song" class="song">Família Helsing</div><div id="artist" class="artist">Rádio Online</div><div class="eq"><canvas id="eq"></canvas></div><div class="controls"><button id="play">▶</button><input id="volume" type="range" min="0" max="1" step=".01" value=".9"></div><div id="status" class="status">Clique em ▶ para ouvir a rádio.</div></div></div><div class="foot">Respeito • Amizade • Música • Família Helsing</div></div><audio id="audio" crossorigin="anonymous"><source src="https://azura5.cmaudioevideo.com:8090/radio.mp3" type="audio/mpeg"></audio><script>const a=document.getElementById('audio'),p=document.getElementById('play'),v=document.getElementById('volume'),st=document.getElementById('status'),c=document.getElementById('eq'),x=c.getContext('2d');let ac,an,src,data,ready=false;function size(){let d=Math.min(devicePixelRatio||1,2);c.width=c.clientWidth*d;c.height=c.clientHeight*d;x.setTransform(d,0,0,d,0,0)}addEventListener('resize',size);size();function setup(){if(ready)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=128;an.smoothingTimeConstant=.8;src=ac.createMediaElementSource(a);src.connect(an);an.connect(ac.destination);data=new Uint8Array(an.frequencyBinCount);ready=true}catch(e){}}function draw(){requestAnimationFrame(draw);let w=c.clientWidth,h=c.clientHeight,bars=42,gap=3,bw=(w-gap*(bars-1))/bars;if(an)data&&an.getByteFrequencyData(data);for(let i=0;i<bars;i++){let q=an?data[Math.floor(i/bars*data.length)]/255:.12+Math.abs(Math.sin(Date.now()/180+i*.7))*.3;let bh=Math.max(7,q*(h-8)),xx=i*(bw+gap),yy=h-bh,g=x.createLinearGradient(0,yy,0,h);g.addColorStop(0,'#ffe18a');g.addColorStop(.5,'#d0a53e');g.addColorStop(1,'#5c4517');x.fillStyle=g;x.fillRect(xx,yy,bw,bh)}}draw();p.onclick=async()=>{setup();try{if(ac&&ac.state==='suspended')await ac.resume();if(a.paused){await a.play();p.textContent='❚❚';st.textContent='Rádio tocando. Equalizador reagindo ao áudio.'}else{a.pause();p.textContent='▶';st.textContent='Rádio pausada.'}}catch(e){st.textContent='Não foi possível abrir o stream neste momento.'}};v.oninput=()=>a.volume=v.value;a.volume=.9;</script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Família Helsing • Rádio Online</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+
+background:
+radial-gradient(circle at 50% 20%,#302814 0,#08080b 35%,#030305 100%);
+
+color:white;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+.card{
+
+width:min(1050px,100%);
+
+background:
+linear-gradient(145deg,#09090c,#18181e,#050507);
+
+border:1px solid #b99038;
+
+border-radius:25px;
+
+overflow:hidden;
+
+box-shadow:
+0 0 50px #000,
+0 0 35px rgba(185,144,56,.25);
+
+}
+
+.head{
+
+text-align:center;
+
+padding:28px 15px 12px;
+
+}
+
+.tag{
+
+display:inline-block;
+
+border:1px solid #b99038;
+
+border-radius:30px;
+
+padding:8px 16px;
+
+color:#e5c66c;
+
+font-size:12px;
+
+letter-spacing:2px;
+
+}
+
+h1{
+
+margin:15px 0 5px;
+
+font-size:clamp(32px,6vw,60px);
+
+letter-spacing:4px;
+
+text-shadow:0 0 20px rgba(201,155,59,.5);
+
+}
+
+.sub{
+
+color:#ccc;
+
+font-size:14px;
+
+}
+
+.gold{
+
+color:#e5bd55;
+
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:340px 1fr;
+
+gap:35px;
+
+padding:30px;
+
+}
+
+.crest{
+
+width:100%;
+
+border-radius:18px;
+
+border:1px solid #b99038;
+
+box-shadow:0 0 30px rgba(0,0,0,.8);
+
+}
+
+.panel{
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+}
+
+.live{
+
+font-weight:bold;
+
+letter-spacing:1px;
+
+color:#ff7777;
+
+font-size:15px;
+
+}
+
+.dot{
+
+display:inline-block;
+
+width:10px;
+
+height:10px;
+
+margin-right:7px;
+
+border-radius:50%;
+
+background:#ff4141;
+
+box-shadow:0 0 14px #ff4141;
+
+animation:pulse 1s infinite;
+
+}
+
+@keyframes pulse{
+
+50%{
+
+opacity:.3;
+
+transform:scale(.7);
+
+}
+
+}
+
+.mode{
+
+margin-top:12px;
+
+color:#d6b55d;
+
+font-size:13px;
+
+font-weight:bold;
+
+}
+
+.label{
+
+margin-top:18px;
+
+color:#888;
+
+font-size:11px;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+}
+
+.song{
+
+font-size:clamp(22px,3vw,35px);
+
+font-weight:bold;
+
+margin-top:7px;
+
+line-height:1.2;
+
+}
+
+.artist{
+
+color:#d6b55d;
+
+margin-top:7px;
+
+font-size:16px;
+
+}
+
+.dj{
+
+margin-top:12px;
+
+font-size:15px;
+
+color:#ddd;
+
+}
+
+.eq{
+
+margin:25px 0 20px;
+
+padding:14px;
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:16px;
+
+background:#060609;
+
+}
+
+canvas{
+
+width:100%;
+
+height:130px;
+
+display:block;
+
+}
+
+.controls{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+}
+
+button{
+
+width:60px;
+
+height:60px;
+
+border-radius:50%;
+
+border:1px solid #d1ad54;
+
+background:#15130e;
+
+color:white;
+
+font-size:21px;
+
+cursor:pointer;
+
+box-shadow:0 0 18px rgba(184,140,43,.2);
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+}
+
+input{
+
+flex:1;
+
+accent-color:#d1ad54;
+
+}
+
+.status{
+
+margin-top:12px;
+
+color:#8d8d95;
+
+font-size:12px;
+
+}
+
+.foot{
+
+text-align:center;
+
+color:#777;
+
+font-size:12px;
+
+padding:0 20px 25px;
+
+}
+
+@media(max-width:760px){
+
+.grid{
+
+grid-template-columns:1fr;
+
+}
+
+.crest{
+
+max-width:330px;
+
+display:block;
+
+margin:auto;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="head">
+
+<span class="tag">
+
+RÁDIO ONLINE • FAMÍLIA HELSING
+
+</span>
+
+<h1>
+
+FAMÍLIA HELSING
+
+</h1>
+
+<div class="sub">
+
+Fundada em
+
+<span class="gold">29/02/2012</span>
+
+por
+
+<span class="gold">DJ Pérola Helsing</span>
+
+</div>
+
+</div>
+
+
+<div class="grid">
+
+
+<div>
+
+<img
+
+class="crest"
+
+src="brasao.png"
+
+alt="Brasão Família Helsing"
+
+>
+
+</div>
+
+
+<div class="panel">
+
+
+<div class="live">
+
+<span class="dot"></span>
+
+<span id="liveText">
+
+RÁDIO ONLINE
+
+</span>
+
+</div>
+
+
+<div
+
+class="mode"
+
+id="mode"
+
+>
+
+📻 AUTO DJ
+
+</div>
+
+
+<div class="label">
+
+Tocando agora
+
+</div>
+
+
+<div
+
+id="song"
+
+class="song"
+
+>
+
+Família Helsing
+
+</div>
+
+
+<div
+
+id="artist"
+
+class="artist"
+
+>
+
+Rádio Online
+
+</div>
+
+
+<div
+
+id="dj"
+
+class="dj"
+
+>
+
+🎙️ DJ: aguardando conexão
+
+</div>
+
+
+<div class="eq">
+
+<canvas id="eq"></canvas>
+
+</div>
+
+
+<div class="controls">
+
+<button id="play">
+
+▶
+
+</button>
+
+<input
+
+id="volume"
+
+type="range"
+
+min="0"
+
+max="1"
+
+step=".01"
+
+value=".9"
+
+>
+
+</div>
+
+
+<div
+
+id="status"
+
+class="status"
+
+>
+
+Clique em ▶ para ouvir a rádio.
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<div class="foot">
+
+Respeito • Amizade • Música • Família Helsing
+
+</div>
+
+
+</div>
+
+
+<audio
+
+id="audio"
+
+crossorigin="anonymous"
+
+>
+
+<source
+
+src="https://azura5.cmaudioevideo.com:8090/radio.mp3"
+
+type="audio/mpeg"
+
+>
+
+</audio>
+
+
+<script>
+
+const audio=document.getElementById("audio");
+
+const play=document.getElementById("play");
+
+const volume=document.getElementById("volume");
+
+const status=document.getElementById("status");
+
+const song=document.getElementById("song");
+
+const artist=document.getElementById("artist");
+
+const dj=document.getElementById("dj");
+
+const mode=document.getElementById("mode");
+
+const liveText=document.getElementById("liveText");
+
+const canvas=document.getElementById("eq");
+
+const ctx=canvas.getContext("2d");
+
+
+let audioContext=null;
+
+let analyser=null;
+
+let source=null;
+
+let data=null;
+
+let analyserReady=false;
+
+
+function resizeCanvas(){
+
+const d=Math.min(window.devicePixelRatio||1,2);
+
+canvas.width=canvas.clientWidth*d;
+
+canvas.height=canvas.clientHeight*d;
+
+ctx.setTransform(d,0,0,d,0,0);
+
+}
+
+
+window.addEventListener("resize",resizeCanvas);
+
+resizeCanvas();
+
+
+function setupEqualizer(){
+
+if(analyserReady)return;
+
+try{
+
+audioContext=
+
+new(window.AudioContext||window.webkitAudioContext)();
+
+analyser=
+
+audioContext.createAnalyser();
+
+analyser.fftSize=128;
+
+analyser.smoothingTimeConstant=.8;
+
+
+source=
+
+audioContext.createMediaElementSource(audio);
+
+
+source.connect(analyser);
+
+analyser.connect(audioContext.destination);
+
+
+data=
+
+new Uint8Array(analyser.frequencyBinCount);
+
+analyserReady=true;
+
+}catch(error){
+
+console.log(error);
+
+}
+
+}
+
+
+function drawEqualizer(){
+
+requestAnimationFrame(drawEqualizer);
+
+
+const w=canvas.clientWidth;
+
+const h=canvas.clientHeight;
+
+ctx.clearRect(0,0,w,h);
+
+
+const bars=44;
+
+const gap=3;
+
+const barWidth=
+
+(w-gap*(bars-1))/bars;
+
+
+if(analyser && data){
+
+analyser.getByteFrequencyData(data);
+
+}
+
+
+for(let i=0;i<bars;i++){
+
+let value;
+
+
+if(analyser && data){
+
+const index=
+
+Math.floor(
+
+i/bars*data.length
+
+);
+
+value=data[index]/255;
+
+}else{
+
+value=
+
+0.08+
+
+Math.abs(
+
+Math.sin(
+
+Date.now()/180+i*.7
+
+)
+
+)*.3;
+
+}
+
+
+const barHeight=
+
+Math.max(
+
+7,
+
+value*(h-8)
+
+);
+
+
+const x=
+
+i*(barWidth+gap);
+
+
+const y=
+
+h-barHeight;
+
+
+const gradient=
+
+ctx.createLinearGradient(
+
+0,y,0,h
+
+);
+
+
+gradient.addColorStop(
+
+0,
+
+"#ffe18a"
+
+);
+
+gradient.addColorStop(
+
+0.5,
+
+"#d0a53e"
+
+);
+
+gradient.addColorStop(
+
+1,
+
+"#5c4517"
+
+);
+
+
+ctx.fillStyle=gradient;
+
+
+ctx.fillRect(
+
+x,
+
+y,
+
+barWidth,
+
+barHeight
+
+);
+
+}
+
+}
+
+
+drawEqualizer();
+
+
+play.addEventListener("click",async()=>{
+
+setupEqualizer();
+
+
+try{
+
+if(
+
+audioContext &&
+
+audioContext.state==="suspended"
+
+){
+
+await audioContext.resume();
+
+}
+
+
+if(audio.paused){
+
+await audio.play();
+
+play.textContent="❚❚";
+
+status.textContent=
+
+"Rádio tocando. Equalizador reagindo ao áudio.";
+
+}else{
+
+audio.pause();
+
+play.textContent="▶";
+
+status.textContent=
+
+"Rádio pausada.";
+
+}
+
+}catch(error){
+
+console.log(error);
+
+status.textContent=
+
+"Não foi possível abrir o stream neste momento.";
+
+}
+
+});
+
+
+volume.addEventListener(
+
+"input",
+
+()=>{
+
+audio.volume=volume.value;
+
+}
+
+);
+
+
+audio.volume=.9;
+
+
+/* =========================================
+   AZURACAST - AGORA TOCANDO
+========================================= */
+
+
+async function atualizarRadio(){
+
+try{
+
+const resposta=
+
+await fetch(
+
+"https://azura5.cmaudioevideo.com/api/nowplaying",
+
+{
+
+cache:"no-store"
+
+}
+
+);
+
+
+if(!resposta.ok){
+
+throw new Error("API não respondeu");
+
+}
+
+
+const lista=
+
+await resposta.json();
+
+
+const estacoes=
+
+Array.isArray(lista)
+
+?lista
+
+:[lista];
+
+
+let estacao=
+
+estacoes.find(
+
+item=>{
+
+return JSON.stringify(item)
+
+.includes(":8090/radio.mp3");
+
+}
+
+);
+
+
+if(!estacao){
+
+estacao=estacoes[0];
+
+}
+
+
+if(!estacao){
+
+return;
+
+}
+
+
+const agora=
+
+estacao.now_playing || {};
+
+
+const musica=
+
+agora.song || {};
+
+
+/* MÚSICA */
+
+if(musica.title){
+
+song.textContent=
+
+musica.title;
+
+}
+
+
+/* ARTISTA */
+
+if(musica.artist){
+
+artist.textContent=
+
+musica.artist;
+
+}
+
+
+/* DJ */
+
+if(agora.dj){
+
+dj.textContent=
+
+"🎙️ DJ: "+agora.dj;
+
+mode.textContent=
+
+"🎙️ TRANSMISSÃO AO VIVO";
+
+liveText.textContent=
+
+"AO VIVO";
+
+}else{
+
+dj.textContent=
+
+"🎙️ DJ: Auto DJ";
+
+mode.textContent=
+
+"📻 AUTO DJ";
+
+liveText.textContent=
+
+"RÁDIO ONLINE";
+
+}
+
+
+/* NOME DA ESTAÇÃO */
+
+if(estacao.station && estacao.station.name){
+
+document.title=
+
+estacao.station.name+
+
+" • Família Helsing";
+
+}
+
+
+}catch(error){
+
+console.log(
+
+"Não foi possível consultar o AzuraCast:",
+
+error
+
+);
+
+}
+
+}
+
+
+/* Atualiza a informação a cada 15 segundos */
+
+atualizarRadio();
+
+setInterval(
+
+atualizarRadio,
+
+15000
+
+);
+
+</script>
+
+</body>
+
+</html>
